@@ -90,6 +90,15 @@
   </section>
   {% endif %}
 
+  {% if d.orientation and d.orientation.specialistes %}
+  <p class="complement-hint consulter-hint">🩺 Un avis professionnel est conseillé pour certaines de vos gênes
+    <a class="lien-discret" href="#orientation">Qui consulter →</a></p>
+  {% endif %}
+  {% if d.cures %}
+  <p class="complement-hint">💊 Un complément alimentaire peut aussi vous aider <span class="tag-option">Facultatif</span>
+    <button type="button" class="lien-discret" data-goto="complements">Voir l'onglet Compléments →</button></p>
+  {% endif %}
+
   <div class="stat-grid">
     <div class="stat"><span class="stat-label">Type</span><strong>{{ d.type_code }}</strong><small>{{ d.type_cheveux.nom }}</small></div>
     <div class="stat"><span class="stat-label">Programme</span><strong>{{ {'intensive': 'Intensif', 'entretien': 'Entretien', 'ajustement': 'Ajustement'}[d.phase] }}</strong><small>{{ d.programme[0].periode }}</small></div>
@@ -123,16 +132,35 @@
 
   {% set o = d.orientation %}
   {% if o and (o.specialistes or o.facteurs) %}
-  <div class="card orientation">
+  <div class="card orientation" id="orientation">
     <h3>🩺 Parlez-en à un professionnel de santé</h3>
+    {% if o.persistantes %}
+    <p class="note">Depuis votre dernier diagnostic, il y a plus de 3 mois, certaines gênes restent fortes : un avis
+      professionnel vous aidera à en trouver la cause.</p>
+    {% endif %}
     {% if o.facteurs %}
     <ul class="tips">{% for f in o.facteurs %}<li><strong>{{ f.label }} :</strong> {{ f.explication }}</li>{% endfor %}</ul>
     {% endif %}
     {% if o.specialistes %}
     <h4>Qui consulter</h4>
     <ul class="specialistes">
-      {% for sp in o.specialistes %}<li><strong>{{ sp.nom }}</strong> : pour {{ sp.raisons | join(', ') }}.</li>{% endfor %}
+      {% for sp in o.specialistes %}
+      <li><strong>{{ sp.nom }}</strong> : pour {{ sp.raisons | join(', ') }}.
+        {% if sp.contacts %}
+        <ul class="contacts-pro">
+          {% for c in sp.contacts %}
+          <li><strong>{{ c.nom }}</strong>{% if c.ville %} · {{ c.ville }}{% endif %}{% if c.teleconsultation %} · téléconsultation{% endif %}
+            {% if c.description %}<small>{{ c.description }}</small>{% endif %}
+            {% if c.site %}<a href="{{ c.site }}" rel="noopener" target="_blank">Prendre rendez-vous</a>{% endif %}
+            {% if c.telephone %}<a href="tel:{{ c.telephone | replace(' ', '') }}">{{ c.telephone }}</a>{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
     </ul>
+    <p class="help">Trouver un professionnel près de chez vous :
+      <a href="{{ o.annuaire.url }}" rel="noopener" target="_blank">{{ o.annuaire.label }}</a>.</p>
     {% endif %}
     {% if o.bilan %}
     <p class="key-tip">🧾 Examens que vous pouvez évoquer avec votre médecin : {{ o.bilan | join(', ') }}.</p>
@@ -140,6 +168,15 @@
     <p class="help">Bissil ne pose pas de diagnostic médical : seul un professionnel de santé peut confirmer
       une carence ou une maladie et vous proposer un traitement.</p>
   </div>
+  {% endif %}
+
+  {% if o and o.quand_consulter %}
+  <details class="card quand-consulter">
+    <summary>🩺 Quand consulter un professionnel ?</summary>
+    <p>Prenez rendez-vous avec votre {{ 'pédiatre ou médecin traitant' if d.pour == 'enfant' else 'médecin ou un dermatologue' }} si :</p>
+    <ul class="tips">{% for x in o.quand_consulter %}<li>{{ x }}</li>{% endfor %}</ul>
+    <p class="help">En cas de doute, demandez conseil à votre pharmacien.</p>
+  </details>
   {% endif %}
 
   {% if d.evolution %}
@@ -443,6 +480,10 @@
 {% if d.cures or d.cures_message %}
 <section class="tab-panel" id="panel-complements" role="tabpanel" aria-labelledby="tab-complements">
   <h2 class="panel-title">Compléments alimentaires</h2>
+  {% if d.cures %}
+  <p class="key-tip"><span class="tag-option">Facultatif</span> Seulement si vous le souhaitez : votre routine
+    fonctionne sans. Ces cures ne sont pas comptées dans le budget de votre routine.</p>
+  {% endif %}
   {% if d.orientation.specialistes %}
   <p class="note">🩺 Vos réponses évoquent un point de santé : parlez-en d'abord à un professionnel
     (voir « Synthèse »). Un complément ne remplace pas un traitement.</p>

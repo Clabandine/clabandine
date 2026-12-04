@@ -217,6 +217,17 @@ personne (aucune donnée personnelle : ni âge, ni période de vie, ni photo).
 - **Relation client** : inscription facultative aux e-mails après le résultat, avec deux accords séparés (conseils,
   offres partenaires). Liste et export : `/admin/inscriptions`, désinscription : `/desinscription`.
 
+## Orientation vers un professionnel
+
+- Chaque résultat affiche « Quand consulter un professionnel ? » (signes d'alerte, version enfant à part).
+- Le bloc « Parlez-en à un professionnel de santé » indique qui consulter et pourquoi : problèmes de santé cochés,
+  chute ou démangeaisons très fortes, pellicules importantes, rougeurs, croûtes de lait étendues, et toute gêne
+  qui reste forte plus de 3 mois après le diagnostic précédent (grâce à l'historique du navigateur).
+- Contacts de professionnels : remplir `app/data/professionnels.csv` (`nom;specialite;ville;pays;site;telephone;
+  teleconsultation;description;actif`, spécialité écrite comme dans `app/sante.py`, site en https). Ils
+  s'affichent sous la spécialité. En attendant, lien vers l'annuaire santé de l'Assurance maladie.
+- Compléments alimentaires : marqués « Facultatif », hors budget de la routine, signalés dans la Synthèse.
+
 ## Lancer le projet
 
 Il faut Python 3.10 ou plus récent.

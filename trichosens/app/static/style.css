@@ -1016,3 +1016,15 @@ form.inline { display: inline; }
 .lien-form input[type=url] { flex: 1 1 260px; }
 .lien-form input[type=text] { flex: 0 1 140px; }
 .aide-liens summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+
+/* Compléments facultatifs et « quand consulter » */
+.complement-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 18px;
+  padding: 12px 16px; border-radius: var(--radius-sm); background: var(--accent-soft); font-size: .95rem; }
+.complement-hint .lien-discret { margin-left: auto; }
+.quand-consulter summary { cursor: pointer; font-family: var(--font-ui); font-weight: 600; color: var(--brand); }
+.quand-consulter[open] summary { margin-bottom: 8px; }
+.contacts-pro { list-style: none; padding: 0; margin: 8px 0 4px; display: grid; gap: 8px; }
+.contacts-pro li { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.contacts-pro small { display: block; color: var(--muted); }
+.contacts-pro a { display: inline-block; margin-right: 12px; font-weight: 600; }
+.orientation { scroll-margin-top: 90px; }
