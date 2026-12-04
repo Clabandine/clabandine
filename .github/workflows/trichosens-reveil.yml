@@ -1,9 +1,9 @@
-# Garde le site TrichoSens éveillé en journée : l'offre gratuite de Render endort le site
+# Garde le site Bissil éveillé en journée : l'offre gratuite de Render endort le site
 # après 15 minutes sans visite, et la première personne attend alors son réveil.
 # Toutes les 10 minutes de 7 h à minuit (heure de Paris), soit environ 550 heures par mois,
 # dans la limite des 750 heures gratuites de Render. Adresse du site : variable SITE_URL du
 # dépôt (Settings > Secrets and variables > Actions > Variables), sinon l'adresse ci-dessous.
-name: TrichoSens – garder le site éveillé
+name: Bissil – garder le site éveillé
 
 on:
   schedule:

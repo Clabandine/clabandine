@@ -235,7 +235,7 @@ DETAILS_DEMANGEAISONS: dict[str, DetailDemangeaison] = {d.id: d for d in (
         "évitez de gratter ou d'arracher les croûtes.",
         alerte="Plaques, croûtes, zones sans cheveux ou saignements du cuir chevelu : prenez "
                "rendez-vous avec un médecin ou un dermatologue. Ces signes demandent un "
-               "examen, que TrichoSens ne peut pas remplacer.",
+               "examen, que Bissil ne peut pas remplacer.",
     ),
 )}
 

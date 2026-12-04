@@ -1,12 +1,12 @@
-// Application TrichoSens : ouverture rapide et suivi disponible hors connexion.
+// Application Bissil : ouverture rapide et suivi disponible hors connexion.
 // Servi à l'adresse /sw.js (portée : tout le site). La version change à chaque mise en
 // ligne, ce qui renouvelle le cache.
-const VERSION = "trichosens-__VERSION__";
+const VERSION = "bissil-__VERSION__";
 const PAGES = ["/", "/diagnostic", "/suivi", "/application", "/hors-ligne"];
 const FICHIERS = [
   "/static/style.css", "/static/app.js", "/static/stats.js", "/static/installer.js",
   "/static/diagnostic.js", "/static/resultat.js", "/static/suivi.js",
-  "/static/img/logo.svg", "/static/img/logo-blanc.svg", "/static/img/favicon.svg",
+  "/static/img/logo.png", "/static/img/logo-blanc.png", "/static/img/favicon.png",
   "/static/img/icone-192.png",
 ];
 // Jamais en cache : espace admin, API, liens d'achat, fichiers agenda.
@@ -32,7 +32,7 @@ self.addEventListener("activate", (event) => {
 function enCache(requete, reponse) {
   // Seulement les vraies pages du site (marquées par le serveur), jamais une page
   // d'attente de l'hébergeur pendant son réveil.
-  const pageDuSite = !requete.url || !reponse || reponse.headers.get("X-TrichoSens") === "1"
+  const pageDuSite = !requete.url || !reponse || reponse.headers.get("X-Bissil") === "1"
     || !(reponse.headers.get("Content-Type") || "").includes("text/html");
   if (reponse && reponse.ok && pageDuSite) {
     const copie = reponse.clone();

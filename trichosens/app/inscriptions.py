@@ -1,6 +1,6 @@
 """Inscriptions facultatives aux conseils et rappels par e-mail.
 
-Chaque consentement est distinct : conseils et rappels TrichoSens (obligatoire pour
+Chaque consentement est distinct : conseils et rappels Bissil (obligatoire pour
 s'inscrire), personnalisation selon le type de cheveux, offres des marques partenaires.
 On garde la date et la version du texte accepté, comme preuve du consentement. Les
 e-mails eux-mêmes s'envoient avec un outil dédié (Brevo par exemple), à partir de

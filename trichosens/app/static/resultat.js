@@ -95,7 +95,7 @@
       const text = b.dataset.text;
       if (navigator.share) {
         try {
-          await navigator.share({ title: "Ma routine TrichoSens", text });
+          await navigator.share({ title: "Ma routine Bissil", text });
           return;
         } catch (e) {
           if (e && e.name === "AbortError") return; // partage annulé

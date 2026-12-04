@@ -1,4 +1,4 @@
-"""Application web TrichoSens.
+"""Application web Bissil.
 
 Lancer en local :  uvicorn app.main:app --reload   (depuis le dossier trichosens/)
 """
@@ -50,7 +50,7 @@ AVIS_URL = os.environ.get(
 STATIC_DIR = BASE_DIR / "static"
 
 app = FastAPI(
-    title="TrichoSens",
+    title="Bissil",
     description="Comprendre ses cheveux. Trouver les bons soins. Révéler leur potentiel.",
     version="0.2.0",
 )
@@ -95,8 +95,8 @@ def carrousel() -> list[dict]:
 
 
 def logo_url() -> str | None:
-    """Logo de la marque s'il a été déposé dans static/img/ (logo.svg, logo.png ou logo.webp)."""
-    for ext in ("svg", "png", "webp", "jpg"):
+    """Logo de la marque s'il a été déposé dans static/img/ (logo.png, logo.svg ou logo.webp)."""
+    for ext in ("png", "svg", "webp", "jpg"):
         if (STATIC_DIR / "img" / f"logo.{ext}").exists():
             return f"/static/img/logo.{ext}"
     return None
@@ -126,7 +126,7 @@ async def marquer_les_pages(request: Request, call_next):
     """Repère les vraies pages du site, pour que l'application hors connexion ne garde
     jamais en cache une page d'attente de l'hébergeur."""
     reponse = await call_next(request)
-    reponse.headers["X-TrichoSens"] = "1"
+    reponse.headers["X-Bissil"] = "1"
     return reponse
 
 
@@ -231,7 +231,7 @@ def admin_export(cle: str = "", jours: int = 90):
     _verifier_cle(cle)
     jours = max(1, min(jours, 3650))
     return Response("\ufeff" + admin.export_csv(stats, jours), media_type="text/csv; charset=utf-8",
-                    headers={"Content-Disposition": 'attachment; filename="trichosens-stats.csv"'})
+                    headers={"Content-Disposition": 'attachment; filename="bissil-stats.csv"'})
 
 
 @app.get("/admin/catalogue", response_class=HTMLResponse, include_in_schema=False)
@@ -293,7 +293,7 @@ def rappels_ics(
                     prochain_point=prochain_point, type_cheveux=type_cheveux or "?",
                     site_url=site)
     return Response(ics, media_type="text/calendar; charset=utf-8",
-                    headers={"Content-Disposition": 'attachment; filename="trichosens-rappels.ics"'})
+                    headers={"Content-Disposition": 'attachment; filename="bissil-rappels.ics"'})
 
 
 # --- Application installable (PWA) ------------------------------------------------
@@ -444,7 +444,7 @@ def admin_inscriptions(request: Request, cle: str = ""):
 def admin_inscriptions_csv(cle: str = ""):
     _verifier_cle(cle)
     return Response("\ufeff" + inscriptions.export_csv(), media_type="text/csv; charset=utf-8",
-                    headers={"Content-Disposition": 'attachment; filename="trichosens-inscriptions.csv"'})
+                    headers={"Content-Disposition": 'attachment; filename="bissil-inscriptions.csv"'})
 
 
 @app.get("/admin/liens", response_class=HTMLResponse, include_in_schema=False)

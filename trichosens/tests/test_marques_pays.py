@@ -39,7 +39,7 @@ def test_pays_lus_et_trichosens_en_tete(tmp_path):
     p = ecrire_liens(tmp_path, [
         ["a", "Amazon", "https://www.amazon.fr/dp/X", "", "oui", "", "", "fr|be"],
         ["a", "Amazon Canada", "https://www.amazon.ca/dp/X", "", "oui", "", "", "CA"],
-        ["a", "TrichoSens", "https://boutique.trichosens.fr/x", "29", "non", "", "", ""],
+        ["a", "Bissil", "https://boutique.trichosens.fr/x", "29", "non", "", "", ""],
     ])
     offres = load_offres(p, {"a"})["a"]
     assert offres[0].trichosens and offres[0].pays == ()
@@ -81,20 +81,20 @@ def test_script_amazon_autre_pays(tmp_path, monkeypatch):
                 if l["marchand"] == "Amazon Canada"]) == len(ca)
 
 
-# --- Acheter chez TrichoSens et coffret ------------------------------------------------------
+# --- Acheter chez Bissil et coffret ------------------------------------------------------
 
 
 @pytest.fixture
 def catalogue_trichosens(monkeypatch):
     base = load_catalog()
     shampoing = next(p for p in base if p.id == "cantu-shampoo")
-    offre = Offre(id="cantu-shampoo--trichosens", produit_id="cantu-shampoo", marchand="TrichoSens",
+    offre = Offre(id="cantu-shampoo--trichosens", produit_id="cantu-shampoo", marchand="Bissil",
                   url="https://boutique.trichosens.fr/cantu", prix=9.5)
-    coffret = replace(shampoing, id="coffret-3c", marque="TrichoSens", nom="Coffret routine boucles serrées",
+    coffret = replace(shampoing, id="coffret-3c", marque="Bissil", nom="Coffret routine boucles serrées",
                       categorie="coffret", description="Shampoing, masque et crème pour les types 3C à 4A.",
                       types=("3C", "4A"), prix=39.0,
                       offres=(Offre(id="coffret-3c--trichosens", produit_id="coffret-3c",
-                                    marchand="TrichoSens", url="https://boutique.trichosens.fr/coffret-3c"),))
+                                    marchand="Bissil", url="https://boutique.trichosens.fr/coffret-3c"),))
     cat = [replace(p, offres=(offre, *p.offres)) if p.id == "cantu-shampoo" else p for p in base] + [coffret]
     monkeypatch.setattr(engine, "load_catalog", lambda: cat)
     return cat
@@ -112,7 +112,7 @@ def test_pas_de_coffret_sans_produit():
 def test_bouton_acheter_chez_trichosens(catalogue_trichosens):
     r = client.post("/diagnostic", data=FORM)
     assert "Votre routine en un coffret" in r.text and "Coffret routine boucles serrées" in r.text
-    assert "Acheter chez TrichoSens" in r.text and "Vendu et expédié par TrichoSens" in r.text
+    assert "Acheter chez Bissil" in r.text and "Vendu et expédié par Bissil" in r.text
     assert 'class="offre offre-trichosens"' in r.text
 
 

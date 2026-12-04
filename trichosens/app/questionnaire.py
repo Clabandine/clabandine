@@ -1,4 +1,4 @@
-"""Questions du diagnostic capillaire TrichoSens.
+"""Questions du diagnostic capillaire Bissil.
 
 Les questions sont décrites sous forme de données : le formulaire web,
 l'API et la validation s'appuient tous sur cette liste.

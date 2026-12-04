@@ -1,4 +1,4 @@
-"""Moteur de diagnostic TrichoSens.
+"""Moteur de diagnostic Bissil.
 
 À partir des réponses au questionnaire, le moteur :
 1. calcule les besoins du cheveu (hydratation, protéines, etc.) sur 100 ;
@@ -252,7 +252,7 @@ class Diagnostic:
     orientation: dict = field(default_factory=dict)
     pour: str = "adulte"
     mode: str = "complet"
-    # Coffret routine vendu par TrichoSens, s'il en existe un adapté au profil.
+    # Coffret routine vendu par Bissil, s'il en existe un adapté au profil.
     coffret: Product | None = None
     # Alternatives naturelles : recettes maison, cures et gestes du quotidien.
     recettes: list[dict] = field(default_factory=list)

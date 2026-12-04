@@ -1,15 +1,15 @@
 /* ==========================================================================
-   TrichoSens – feuille de style
+   Bissil – feuille de style
    Charte graphique : modifiez les couleurs et les polices ci-dessous.
    ========================================================================== */
 :root {
-  /* Charte TrichoSens – Option C (guide de marque v1.0) */
-  --brand: #3B1F3B;          /* Prune profond : couleur principale, titres, boutons */
+  /* Charte Bissil – Option C (guide de marque v1.0) */
+  --brand: #3D1F3B;          /* Prune profond : couleur principale, titres, boutons */
   --brand-dark: #2A1429;     /* Prune foncé : survol */
   --brand-soft: #F8E8EC;     /* Rose crème : fond secondaire */
   --accent: #8E3B63;         /* Rose intense : accent éditorial */
-  --copper: #D5A08C;         /* Cuivre rosé : signature premium (jamais pour du texte sur ivoire) */
-  --gold: #D4AF37;           /* Or champagne : accent ponctuel */
+  --copper: #E8B9A7;         /* Cuivre rosé : signature premium (jamais pour du texte sur ivoire) */
+  --gold: #B57359;           /* Or champagne : accent ponctuel */
   --accent-soft: #F7EAE4;    /* Cuivre rosé très clair : encadrés */
 
   /* Neutres */
@@ -103,7 +103,7 @@ main { padding: 28px 0 64px; min-height: 60vh; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
 .logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--brand); }
 .logo img { height: 38px; width: auto; }
-.footer-logo { height: 44px; width: auto; margin: 4px 0 12px; }
+.footer-logo { height: 56px; width: auto; margin: 4px 0 12px; }
 .logo-mark { width: 28px; height: 28px; }
 .logo-text { font-family: var(--font-display); font-size: 1.55rem; font-weight: 600; color: var(--brand); letter-spacing: 0; }
 .main-nav { display: flex; align-items: center; gap: 6px; }
@@ -568,7 +568,7 @@ input[type="time"]:focus, input[type="date"]:focus, input[type="number"]:focus, 
 
 .main-nav a { white-space: nowrap; }
 @media (max-width: 420px) {
-  .logo img { height: 30px; }
+  .logo img { height: 34px; }
   .main-nav { gap: 2px; }
   .container { padding: 0 16px; }
   .main-nav a { padding: 8px 10px; font-size: .9rem; }
@@ -655,7 +655,7 @@ input[type="time"]:focus, input[type="date"]:focus, input[type="number"]:focus, 
 
   /* Pied de page */
   .site-footer { padding: 28px 0 22px; font-size: .85rem; }
-  .footer-logo { height: 36px; }
+  .footer-logo { height: 46px; }
 }
 
 /* --- Prénom, partage et fiche PDF -------------------------------------------------- */
@@ -907,7 +907,7 @@ input[type="time"]:focus, input[type="date"]:focus, input[type="number"]:focus, 
 .legal-page p, .legal-page li { line-height: 1.65; }
 .footer-liens-legaux { font-size: .82rem; opacity: .9; }
 
-/* --- Liens d'achat par pays, TrichoSens, coffret ------------------------------------- */
+/* --- Liens d'achat par pays, Bissil, coffret ------------------------------------- */
 .offre { display: flex; flex-direction: column; gap: 2px; }
 .offres.petit { display: inline-flex; flex-direction: row; padding: 0; margin: 0; }
 .offre-trichosens .buy { background: var(--accent); border-color: var(--accent); color: #fff; }

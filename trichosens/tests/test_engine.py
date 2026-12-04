@@ -38,7 +38,7 @@ def test_catalog_is_valid():
     catalog = load_catalog()
     ids = [p.id for p in catalog]
     assert len(ids) == len(set(ids)), "identifiants en double"
-    # « coffret » reste vide tant que TrichoSens ne vend pas encore ses propres coffrets.
+    # « coffret » reste vide tant que Bissil ne vend pas encore ses propres coffrets.
     assert set(CATEGORIES) - {"coffret"} <= {p.categorie for p in catalog} <= set(CATEGORIES)
 
 

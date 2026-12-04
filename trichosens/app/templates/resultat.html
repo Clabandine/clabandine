@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Mon résultat – TrichoSens{% endblock %}
+{% block title %}Mon résultat – Bissil{% endblock %}
 {% block main_class %}page-result{% endblock %}
 {% block content %}
 
@@ -18,9 +18,9 @@
   <span class="offre{% if o.trichosens %} offre-trichosens{% endif %}" data-pays="{{ o.pays | join(' ') or '*' }}">
     <a class="buy{% if petit %} small{% elif loop.first %} first{% endif %}" href="/acheter/{{ o.id }}" target="_blank"
        rel="{{ 'sponsored ' if o.affilie else '' }}noopener nofollow">
-      {% if o.trichosens %}Acheter chez TrichoSens{% else %}{{ 'Voir sur' if o.recherche else 'Acheter chez' }} {{ o.marchand }}{% endif %}{% if o.prix and not petit %} · {{ '%.2f' | format(o.prix) | replace('.', ',') }} €{% endif %}
+      {% if o.trichosens %}Acheter chez Bissil{% else %}{{ 'Voir sur' if o.recherche else 'Acheter chez' }} {{ o.marchand }}{% endif %}{% if o.prix and not petit %} · {{ '%.2f' | format(o.prix) | replace('.', ',') }} €{% endif %}
     </a>
-    {% if o.trichosens and not petit %}<small class="affiliate">Vendu et expédié par TrichoSens</small>
+    {% if o.trichosens and not petit %}<small class="affiliate">Vendu et expédié par Bissil</small>
     {% elif o.affilie and not petit %}<small class="affiliate">Lien affilié</small>{% endif %}
   </span>
   {% endfor %}
@@ -137,7 +137,7 @@
     {% if o.bilan %}
     <p class="key-tip">🧾 Examens que vous pouvez évoquer avec votre médecin : {{ o.bilan | join(', ') }}.</p>
     {% endif %}
-    <p class="help">TrichoSens ne pose pas de diagnostic médical : seul un professionnel de santé peut confirmer
+    <p class="help">Bissil ne pose pas de diagnostic médical : seul un professionnel de santé peut confirmer
       une carence ou une maladie et vous proposer un traitement.</p>
   </div>
   {% endif %}
@@ -202,7 +202,7 @@
 
   {% with type_cheveux=d.type_cheveux.code %}{% include "_inscription.html" %}{% endwith %}
 
-  {% with titre="Gardez votre routine dans votre poche", texte="Installez l'application TrichoSens : votre résultat, votre suivi et vos rappels à portée de main, même sans connexion." %}
+  {% with titre="Gardez votre routine dans votre poche", texte="Installez l'application Bissil : votre résultat, votre suivi et vos rappels à portée de main, même sans connexion." %}
   {% include "_installer.html" %}
   {% endwith %}
 
@@ -391,11 +391,11 @@
 
   <p class="help legal">Prix indicatifs, susceptibles de varier selon les revendeurs.
     {% if d.liens_affilies %}Certains liens d'achat sont des liens affiliés : si vous achetez par leur
-    intermédiaire, TrichoSens peut toucher une commission, sans surcoût pour vous. Nos recommandations
+    intermédiaire, Bissil peut toucher une commission, sans surcoût pour vous. Nos recommandations
     restent choisies selon les besoins de vos cheveux, jamais selon les commissions.
-    {% if d.liens_amazon %}En tant que Partenaire Amazon, TrichoSens réalise un bénéfice sur les achats
+    {% if d.liens_amazon %}En tant que Partenaire Amazon, Bissil réalise un bénéfice sur les achats
     remplissant les conditions requises.{% endif %}
-    {% else %}TrichoSens n'est lié à aucune de ces marques.{% endif %}</p>
+    {% else %}Bissil n'est lié à aucune de ces marques.{% endif %}</p>
   <div class="panel-next"><button type="button" class="button" data-goto="naturel">Les alternatives naturelles →</button></div>
 </section>
 
@@ -433,8 +433,8 @@
   <ul class="tip-cards">{% for c in d.conseils_naturels %}<li>{{ c }}</li>{% endfor %}</ul>
 
   <p class="help legal">Recettes à base d'ingrédients courants : faites un test sur une petite zone avant la
-    première utilisation. Certains liens sont des liens affiliés : TrichoSens peut toucher une commission,
-    sans surcoût pour vous. En tant que Partenaire Amazon, TrichoSens réalise un bénéfice sur les achats
+    première utilisation. Certains liens sont des liens affiliés : Bissil peut toucher une commission,
+    sans surcoût pour vous. En tant que Partenaire Amazon, Bissil réalise un bénéfice sur les achats
     remplissant les conditions requises.</p>
   <div class="panel-next"><button type="button" class="button" data-goto="{{ 'complements' if d.cures or d.cures_message else 'conseils' }}">{{ 'Compléments alimentaires →' if d.cures or d.cures_message else 'Voir nos conseils →' }}</button></div>
 </section>
@@ -463,8 +463,8 @@
   {% elif not d.cures %}<p class="note">D'après vos réponses, aucune cure n'est nécessaire : une alimentation
     variée (voir l'onglet « Naturel ») apporte à vos cheveux ce dont ils ont besoin.</p>{% endif %}
   <p class="help legal">Les compléments alimentaires ne sont pas des médicaments. Certains liens sont des liens
-    affiliés : TrichoSens peut toucher une commission, sans surcoût pour vous. En tant que Partenaire Amazon,
-    TrichoSens réalise un bénéfice sur les achats remplissant les conditions requises.</p>
+    affiliés : Bissil peut toucher une commission, sans surcoût pour vous. En tant que Partenaire Amazon,
+    Bissil réalise un bénéfice sur les achats remplissant les conditions requises.</p>
   <div class="panel-next"><button type="button" class="button" data-goto="conseils">Voir nos conseils →</button></div>
 </section>
 {% endif %}
@@ -532,7 +532,7 @@
   {% if AVIS_URL %}
   <div class="card feedback">
     <h3>Votre avis compte</h3>
-    <p>TrichoSens est tout jeune. Ce diagnostic vous semble-t-il juste ? Vos conseils sont-ils utiles ?
+    <p>Bissil est tout jeune. Ce diagnostic vous semble-t-il juste ? Vos conseils sont-ils utiles ?
        Dites-le-nous en 2 minutes : vos réponses nous aident à l'améliorer.</p>
     <a class="button" href="{{ lien_avis(AVIS_URL, d) }}" target="_blank" rel="noopener"
        onclick="window.tsStat && window.tsStat('avis_clic')">Donner mon avis</a>
@@ -547,7 +547,7 @@
 {# Fiche résumé : invisible à l'écran, imprimée ou enregistrée en PDF par « Ma fiche PDF ». #}
 <section class="fiche" aria-hidden="true">
   <header class="fiche-head">
-    <img src="{{ url_for('static', path='img/logo.svg') }}" alt="TrichoSens" width="180" height="40">
+    <img src="{{ url_for('static', path='img/logo-slogan.png') }}" alt="Bissil, ta routine capillaire sur mesure" width="182" height="48">
     <p>Fiche routine · {{ d.suivi.date }}</p>
   </header>
   <h1>{% if d.prenom %}{{ d.prenom }}, votre{% else %}Votre{% endif %} routine capillaire</h1>
@@ -572,7 +572,7 @@
   <h2>Le conseil clé</h2>
   <p>{{ d.type_cheveux.conseil_cle }}</p>
   <p class="fiche-note">* Une analyse du questionnaire n'est pas un diagnostic médical. Conseils adaptés à votre profil
-    par TrichoSens · {{ request.base_url }}</p>
+    par Bissil · {{ request.base_url }}</p>
 </section>
 
 <script type="application/json" id="suivi-data">{{ d.suivi | tojson }}</script>

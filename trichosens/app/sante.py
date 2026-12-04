@@ -2,7 +2,7 @@
 
 Ces réponses sont facultatives et restent sur l'appareil de la personne. Elles servent
 à expliquer ce qui peut jouer sur ses cheveux, à l'orienter vers le bon professionnel
-de santé et à adapter (ou éviter) les compléments alimentaires. TrichoSens ne pose
+de santé et à adapter (ou éviter) les compléments alimentaires. Bissil ne pose
 aucun diagnostic médical.
 """
 

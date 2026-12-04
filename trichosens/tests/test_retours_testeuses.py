@@ -32,9 +32,9 @@ def diag(**kw):
 
 
 def test_pages_marquees_pour_le_cache_de_l_application():
-    assert client.get("/").headers["x-trichosens"] == "1"
+    assert client.get("/").headers["x-bissil"] == "1"
     sw = client.get("/sw.js").text
-    assert 'X-TrichoSens' in sw and "event.waitUntil(reseau" in sw
+    assert 'X-Bissil' in sw and "event.waitUntil(reseau" in sw
 
 
 def test_reveil_automatique_du_site():

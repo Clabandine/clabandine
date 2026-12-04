@@ -4,8 +4,8 @@ from .engine import MOMENTS, NEEDS, Diagnostic
 
 
 def texte_partage(d: Diagnostic, site_url: str) -> str:
-    """Résumé court et lisible de la routine, avec le lien vers TrichoSens."""
-    titre = f"Ma routine TrichoSens{' – ' + d.prenom if d.prenom else ''}"
+    """Résumé court et lisible de la routine, avec le lien vers Bissil."""
+    titre = f"Ma routine Bissil{' – ' + d.prenom if d.prenom else ''}"
     lignes = [
         titre,
         f"Type de cheveux : {d.type_cheveux.code} ({d.type_cheveux.nom.lower()})"
