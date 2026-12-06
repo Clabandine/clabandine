@@ -119,31 +119,31 @@ def build_ics(*, jours: list[str], heure: dt.time, rappels: list[str], masque: s
         soin = ("Masque 1 lavage sur 2, après-shampoing les autres fois."
                 if masque == "alterne" else "Masque à chaque lavage.")
         events += _event(
-            "TrichoSens · Jour de lavage",
+            "Bissil · Jour de lavage",
             f"Votre routine de lavage (type {type_cheveux}). {soin} "
-            "Détails : votre dernier résultat TrichoSens.",
+            "Détails : votre dernier résultat Bissil.",
             debut, f"FREQ=WEEKLY;BYDAY={','.join(jours)}", site_url + "/suivi", now)
     if "clarifiant" in rappels:
         events += _event(
-            "TrichoSens · Shampoing clarifiant",
+            "Bissil · Shampoing clarifiant",
             "Une fois par mois, un shampoing clarifiant enlève les résidus de produits.",
             dt.datetime.combine(_premier_du_mois(today, mois_a), heure),
             f"FREQ=MONTHLY;BYDAY=1{mois_a}", site_url, now)
     if "pousse" in rappels:
         events += _event(
-            "TrichoSens · Mesure de la mèche témoin",
+            "Bissil · Mesure de la mèche témoin",
             "Mesurez votre mèche témoin et notez-la dans « Mon suivi ».",
             dt.datetime.combine(_premier_du_mois(today, mois_b), heure),
             f"FREQ=MONTHLY;BYDAY=1{mois_b}", site_url + "/suivi", now)
     if "coupe" in rappels:
         coupe = dt.datetime.combine(today + dt.timedelta(days=90), heure)
         events += _event(
-            "TrichoSens · Coupe des pointes",
+            "Bissil · Coupe des pointes",
             "Pensez à faire couper vos pointes abîmées.",
             coupe, "FREQ=MONTHLY;INTERVAL=3", site_url, now)
     if "diagnostic" in rappels and prochain_point:
         events += _event(
-            "TrichoSens · Refaire mon diagnostic",
+            "Bissil · Refaire mon diagnostic",
             "C'est le moment de faire le point : refaites votre diagnostic pour suivre "
             "l'évolution de vos cheveux et adapter votre routine.",
             dt.datetime.combine(prochain_point, heure), None, site_url + "/diagnostic", now)
@@ -154,12 +154,12 @@ def build_ics(*, jours: list[str], heure: dt.time, rappels: list[str], masque: s
             if d <= today:
                 d = dt.date(today.year + 1, mois, jour)
             events += _event(
-                f"TrichoSens · {titre}",
+                f"Bissil · {titre}",
                 "Nouvelle saison : refaites votre diagnostic pour adapter votre routine et vos "
                 "produits.",
                 dt.datetime.combine(d, heure), "FREQ=YEARLY", site_url + "/diagnostic", now)
 
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TrichoSens//Rappels//FR",
-             "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:TrichoSens",
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Bissil//Rappels//FR",
+             "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Bissil",
              *events, "END:VCALENDAR"]
     return "\r\n".join(_fold(line) for line in lines) + "\r\n"

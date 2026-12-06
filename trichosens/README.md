@@ -1,8 +1,8 @@
-# TrichoSens
+# Bissil
 
 > **Comprendre ses cheveux. Trouver les bons soins. Révéler leur potentiel.**
 
-TrichoSens est une plateforme dédiée à la santé et à la beauté des cheveux. Elle aide
+Bissil est une plateforme dédiée à la santé et à la beauté des cheveux. Elle aide
 chacun à comprendre ses cheveux et à choisir des soins adaptés, quelle que soit la
 texture : lisse, ondulée, bouclée, frisée ou crépue.
 
@@ -154,7 +154,7 @@ s'affichent sous forme de boutons « Acheter chez… ».
 | `actif` | `non` pour masquer le lien sans le supprimer |
 | `awin_mid` | pour un revendeur Awin : son **ID annonceur** (voir ci-dessous) |
 
-Dès qu'un lien affilié s'affiche, le résultat explique que TrichoSens peut toucher une
+Dès qu'un lien affilié s'affiche, le résultat explique que Bissil peut toucher une
 commission (obligation légale en France). Le choix des produits ne dépend jamais des
 commissions.
 
@@ -188,7 +188,7 @@ tableaux de bord des programmes d'affiliation.
   rapport s'affiche dans l'onglet **Actions** du dépôt. Les liens de recherche Amazon ne sont
   pas contrôlés (une recherche existe toujours) et certains sites bloquent les robots : ils
   apparaissent comme « non vérifiables ». Lancement à la main : onglet **Actions**,
-  « Contrôle du catalogue TrichoSens », **Run workflow**.
+  « Contrôle du catalogue Bissil », **Run workflow**.
 
 ### Relier les avis des testeurs aux diagnostics
 
@@ -201,6 +201,32 @@ personne (aucune donnée personnelle : ni âge, ni période de vie, ni photo).
    `TS_RESUME` (résumé complet), `TS_TYPE`, `TS_PROBLEMES`, `TS_PRIORITES`, `TS_PRODUITS`,
    `TS_PHASE` ou `TS_ID`. Cliquez sur **Obtenir le lien**, puis **Copier le lien**.
 3. Dans Render, service trichosens > **Environment**, donnez ce lien comme valeur à `AVIS_URL`.
+
+## Retours des testeuses (v0.6)
+
+- **Accès** : le site s'endort sur l'offre gratuite de Render. Le workflow
+  `.github/workflows/trichosens-reveil.yml` le réveille toutes les 10 minutes de 5 h à 23 h (UTC) ; l'application
+  installée affiche ses pages depuis le cache sans attendre. Pour supprimer toute attente : UptimeRobot (gratuit)
+  ou l'offre Render Starter.
+- **Achat** : `/admin/liens?cle=…` remplace une recherche Amazon par la fiche exacte (lien nettoyé, identifiant
+  partenaire ajouté) ou ajoute un revendeur officiel. Export complet : `/admin/liens.csv`.
+- **Simplicité** : diagnostic express (1 à 2 min) par défaut, bouton « Affiner », questions santé repliées et
+  facultatives ; le résultat commence par « Vos 3 actions essentielles ». L'onglet Compléments n'apparaît que s'il sert.
+- **Crédibilité** : plus de note sur 100, mais « Profil complet / bien renseigné / à compléter » avec la méthode.
+- **Budget** : produits « Indispensables » et « Facultatifs », coût minimal pour commencer.
+- **Relation client** : inscription facultative aux e-mails après le résultat, avec deux accords séparés (conseils,
+  offres partenaires). Liste et export : `/admin/inscriptions`, désinscription : `/desinscription`.
+
+## Orientation vers un professionnel
+
+- Chaque résultat affiche « Quand consulter un professionnel ? » (signes d'alerte, version enfant à part).
+- Le bloc « Parlez-en à un professionnel de santé » indique qui consulter et pourquoi : problèmes de santé cochés,
+  chute ou démangeaisons très fortes, pellicules importantes, rougeurs, croûtes de lait étendues, et toute gêne
+  qui reste forte plus de 3 mois après le diagnostic précédent (grâce à l'historique du navigateur).
+- Contacts de professionnels : remplir `app/data/professionnels.csv` (`nom;specialite;ville;pays;site;telephone;
+  teleconsultation;description;actif`, spécialité écrite comme dans `app/sante.py`, site en https). Ils
+  s'affichent sous la spécialité. En attendant, lien vers l'annuaire santé de l'Assurance maladie.
+- Compléments alimentaires : marqués « Facultatif », hors budget de la routine, signalés dans la Synthèse.
 
 ## Lancer le projet
 
@@ -270,10 +296,10 @@ l'accord des personnes, ou des banques d'images libres comme Unsplash ou Pexels)
   `#6B8F71` (accent naturel, assombri pour la lisibilité). Polices : Playfair Display (marque et
   grands titres), Montserrat (titres fonctionnels, navigation, boutons), Inter (textes).
 - **Couleurs et polices :** toutes en tête de `app/static/style.css` (bloc `:root`).
-- **Logos (kit de marque) :** dans `app/static/img/` : `logo.svg` (horizontal couleur, en-tête),
-  `logo-blanc.svg` (horizontal blanc, pied de page prune), `logo-prune.svg` (monochrome),
-  `favicon.svg` (icône d'onglet), `icone-app.svg` et ses exports PNG `apple-touch-icon.png`
-  (180 px) et `icone-512.png` (icône d'écran d'accueil, via `static/site.webmanifest`).
+- **Logos (kit de marque Bissil) :** dans `app/static/img/` : `logo.png` (horizontal prune, en-tête),
+  `logo-blanc.png` (version claire avec le slogan « Ta routine capillaire sur mesure. », pied de page prune),
+  `logo-slogan.png` (version prune avec le slogan, résultat imprimé), `favicon.png` et `favicon.ico` (onglet),
+  `apple-touch-icon.png` (180 px), `icone-192/512.png` et `icone-maskable-192/512.png` (application installée).
 - **Animations :** légères et désactivées automatiquement si le téléphone demande de réduire
   les animations (réglage d'accessibilité).
 
@@ -311,16 +337,16 @@ outils de surveillance ne sont pas comptés.
 adresse de connexion dans la variable `DATABASE_URL` de Render. Sans elle, le tableau de bord
 fonctionne mais repart à zéro à chaque redémarrage du site.
 
-## Marques, boutique TrichoSens et pays
+## Marques, boutique Bissil et pays
 
 - **Page « Marques partenaires »** (`/marques`) : formes de partenariat, charte, formulaire de
   contact (anti-robots, 5 envois par heure au plus). Les demandes sont dans
   `/admin/partenaires?cle=...` (gardées dans la base de données si `DATABASE_URL` est définie).
-- **Acheter chez TrichoSens** : ajoutez dans `liens.csv` une ligne avec le marchand
-  `TrichoSens` (lien vers votre boutique Shopify, un lien de paiement Stripe…). Elle passe en
-  premier, avec un bouton à vos couleurs et la mention « Vendu et expédié par TrichoSens ».
+- **Acheter chez Bissil** : ajoutez dans `liens.csv` une ligne avec le marchand
+  `Bissil` (lien vers votre boutique Shopify, un lien de paiement Stripe…). Elle passe en
+  premier, avec un bouton à vos couleurs et la mention « Vendu et expédié par Bissil ».
 - **Coffrets** : un produit de catégorie `coffret` (types concernés, besoins, prix) et son lien
-  TrichoSens ; le résultat propose « Votre routine en un coffret » aux profils concernés.
+  Bissil ; le résultat propose « Votre routine en un coffret » aux profils concernés.
 - **Liens par pays** : colonne `pays` de `liens.csv` (codes à 2 lettres séparés par `|`, vide =
   tous les pays). Le résultat montre les liens du pays de livraison, deviné d'après la langue
   du navigateur et modifiable ; sans lien pour ce pays, ceux de France avec « Livraison depuis
@@ -329,7 +355,7 @@ fonctionne mais repart à zéro à chaque redémarrage du site.
 
 ## Application téléphone (PWA)
 
-TrichoSens s'installe sur l'écran d'accueil depuis le navigateur, sans magasin
+Bissil s'installe sur l'écran d'accueil depuis le navigateur, sans magasin
 d'applications : icône, plein écran, ouverture rapide, suivi disponible hors connexion.
 
 - `app/static/site.webmanifest` (servi à `/site.webmanifest`) : nom, couleurs, icônes
@@ -421,5 +447,5 @@ curl -X POST http://127.0.0.1:8000/api/diagnostic -H "Content-Type: application/
 
 ## Avertissement
 
-TrichoSens donne des conseils de soin et ne remplace pas l'avis d'un médecin ou d'un
+Bissil donne des conseils de soin et ne remplace pas l'avis d'un médecin ou d'un
 dermatologue.

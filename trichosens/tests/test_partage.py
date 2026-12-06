@@ -38,7 +38,7 @@ def test_first_name_is_never_sent_with_feedback():
 def test_share_text():
     d = run_diagnostic(validate({**ANSWERS, "prenom": "Awa"}))
     text = texte_partage(d, "https://trichosens.example/")
-    assert text.startswith("Ma routine TrichoSens – Awa")
+    assert text.startswith("Ma routine Bissil – Awa")
     assert "Type de cheveux : 3B" in text and "Le jour du lavage :" in text
     assert text.rstrip().endswith("https://trichosens.example/")
 

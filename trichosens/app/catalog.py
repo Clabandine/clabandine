@@ -20,7 +20,7 @@ from .hair_types import HAIR_TYPES
 
 CATALOG_PATH = Path(__file__).parent / "data" / "produits.csv"
 LIENS_PATH = Path(__file__).parent / "data" / "liens.csv"
-# Identifiant éditeur Awin de TrichoSens (modifiable avec la variable d'environnement AWIN_ID).
+# Identifiant éditeur Awin de Bissil (modifiable avec la variable d'environnement AWIN_ID).
 AWIN_ID = os.environ.get("AWIN_ID", "2944635")
 
 
@@ -47,6 +47,8 @@ CATEGORIES = {
 }
 POIDS = {"leger", "moyen", "riche"}
 PUBLICS = {"", "enfant", "tous"}
+AMAZON_DOMAINES = ("amazon.fr", "amazon.com", "amazon.ca", "amazon.de", "amazon.co.uk", "amazon.com.be",
+                   "amazon.es", "amazon.it")
 SAISONS = {"hiver", "printemps", "ete", "automne"}
 CUIRS = {"normal", "sec", "gras", "sensible", "pellicules"}
 TYPE_CODES = list(HAIR_TYPES)  # dans l'ordre, de 1A à 4C
@@ -67,8 +69,8 @@ class Offre:
 
     @property
     def trichosens(self) -> bool:
-        """Produit vendu par TrichoSens (votre boutique)."""
-        return self.marchand.strip().lower() == "trichosens"
+        """Produit vendu par Bissil (votre boutique)."""
+        return self.marchand.strip().lower() in ("bissil", "trichosens")
 
     @property
     def recherche(self) -> bool:
@@ -279,7 +281,7 @@ def load_offres(path: Path, produits: set[str]) -> dict[str, list[Offre]]:
             id=oid, produit_id=pid, marchand=marchand, url=url, prix=prix, affilie=affilie,
             pays=pays,
         ))
-    for pid in offres:  # TrichoSens d'abord, puis le moins cher
+    for pid in offres:  # Bissil d'abord, puis le moins cher
         offres[pid].sort(key=lambda o: (not o.trichosens, o.prix is None, o.prix or 0))
     return offres
 

@@ -1,4 +1,4 @@
-// Installer TrichoSens sur l'écran d'accueil (application web).
+// Installer Bissil sur l'écran d'accueil (application web).
 (function () {
   "use strict";
 

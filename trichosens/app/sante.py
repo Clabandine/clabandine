@@ -2,14 +2,18 @@
 
 Ces réponses sont facultatives et restent sur l'appareil de la personne. Elles servent
 à expliquer ce qui peut jouer sur ses cheveux, à l'orienter vers le bon professionnel
-de santé et à adapter (ou éviter) les compléments alimentaires. TrichoSens ne pose
+de santé et à adapter (ou éviter) les compléments alimentaires. Bissil ne pose
 aucun diagnostic médical.
 """
 
+import datetime as dt
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from . import professionnels
+
 if TYPE_CHECKING:
+    from .evolution import ResumeSuivi
     from .questionnaire import Answers
 
 GENERALISTE = "Médecin généraliste"
@@ -204,8 +208,47 @@ def _ajouter(specialistes: dict[str, list[str]], nom: str, raison: str) -> None:
         raisons.append(raison)
 
 
-def orientation(a: "Answers") -> dict:
-    """Facteurs de santé, professionnels à consulter et examens à demander."""
+# Signes qui doivent faire consulter, quelles que soient les réponses.
+QUAND_CONSULTER = (
+    "la gêne ne s'améliore pas après 3 mois d'une routine adaptée (un cycle de pousse) ;",
+    "les cheveux tombent par plaques, par poignées, ou laissent voir le cuir chevelu ;",
+    "le cuir chevelu fait mal, brûle, suinte, saigne, ou se couvre de croûtes, de plaques rouges ou "
+    "de boutons ;",
+    "les démangeaisons ou les pellicules résistent à un shampoing adapté pendant 4 semaines ;",
+    "d'autres signes accompagnent la chute : grande fatigue, perte de poids, règles irrégulières…",
+)
+QUAND_CONSULTER_ENFANT = (
+    "les cheveux tombent par plaques ou se cassent au ras du cuir chevelu ;",
+    "le cuir chevelu présente des plaques qui pèlent, des croûtes qui suintent ou des boutons ;",
+    "les démangeaisons persistent après un traitement contre les poux bien suivi ;",
+    "les croûtes de lait s'étendent au visage ou au corps, ou s'accompagnent de rougeurs.",
+)
+
+# Gênes qui, si elles restent fortes d'un diagnostic à l'autre, méritent un avis.
+PERSISTANCE = {
+    "chute": (GENERALISTE, "une chute qui dure depuis plus de 3 mois"),
+    "pousse": (GENERALISTE, "des cheveux qui ne poussent plus depuis plus de 3 mois"),
+    "demangeaisons": (DERMATO, "des démangeaisons qui durent malgré les soins"),
+    "pellicules": (DERMATO, "des pellicules qui durent malgré les soins"),
+}
+FORT = {"beaucoup", "enormement"}
+ORDRE_INTENSITE = {"un_peu": 1, "beaucoup": 2, "enormement": 3}
+
+
+def persistantes(a: "Answers", precedent: "ResumeSuivi | None", today: dt.date) -> list[str]:
+    """Gênes encore fortes au moins 3 mois après le diagnostic précédent."""
+    if not precedent or (today - precedent.date).days < 90:
+        return []
+    return [p for p in a.preoccupations
+            if a.intensites.get(p) in FORT
+            and ORDRE_INTENSITE.get(precedent.intensites.get(p, ""), 0) >= 2
+            and ORDRE_INTENSITE[a.intensites[p]] >= ORDRE_INTENSITE[precedent.intensites[p]]]
+
+
+def orientation(a: "Answers", precedent: "ResumeSuivi | None" = None,
+                today: dt.date | None = None) -> dict:
+    """Facteurs de santé, professionnels à consulter, examens à demander et signes d'alerte."""
+    today = today or dt.date.today()
     facteurs = [FACTEURS[f] for f in a.sante if f != "aucun"]
     specialistes: dict[str, list[str]] = {}
     bilan: list[str] = []
@@ -227,6 +270,20 @@ def orientation(a: "Answers") -> dict:
         _ajouter(specialistes, DERMATO, "examiner les tempes si elles ne repoussent pas")
     if "plaques" in a.demangeaisons_details:
         _ajouter(specialistes, DERMATO, "examiner les plaques du cuir chevelu")
+    if a.intensites.get("demangeaisons") == "enormement":
+        _ajouter(specialistes, DERMATO, "soulager des démangeaisons intenses")
+    if a.intensites.get("pellicules") == "enormement" or (
+            "pellicules_grasses" in a.demangeaisons_details and a.intensites.get("pellicules") in FORT):
+        _ajouter(specialistes, DERMATO, "traiter des pellicules importantes (une dermite peut en être la cause)")
+    if "rougeurs" in a.demangeaisons_details and (
+            a.intensites.get("demangeaisons") in FORT or a.cuir_chevelu == "sensible"):
+        _ajouter(specialistes, DERMATO, "examiner des rougeurs ou brûlures du cuir chevelu")
+    if a.intensites.get("croutes_lait") == "enormement":
+        _ajouter(specialistes, GENERALISTE, "des croûtes de lait étendues")
+    persistent = persistantes(a, precedent, today)
+    for p in persistent:
+        if p in PERSISTANCE:
+            _ajouter(specialistes, *PERSISTANCE[p])
 
     if a.pour == "enfant" and ("chute" in a.preoccupations
                                or {"chute_plaques", "chute_brutale"} & set(a.sante)):
@@ -238,9 +295,13 @@ def orientation(a: "Answers") -> dict:
     return {
         "facteurs": [{"id": f.id, "label": f.label, "explication": f.explication}
                      for f in facteurs],
-        "specialistes": [{"nom": n, "raisons": specialistes[n]}
+        "specialistes": [{"nom": n, "raisons": specialistes[n],
+                          "contacts": [c.to_dict() for c in professionnels.pour(n)]}
                          for n in ordre if n in specialistes],
         "bilan": bilan,
+        "persistantes": persistent,
+        "quand_consulter": list(QUAND_CONSULTER_ENFANT if a.pour == "enfant" else QUAND_CONSULTER),
+        "annuaire": professionnels.ANNUAIRE,
     }
 
 

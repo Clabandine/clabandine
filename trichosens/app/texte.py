@@ -379,7 +379,7 @@ def _guide() -> str:
 
 
 SYSTEM_PROMPT = f"""\
-Vous aidez TrichoSens, un site de diagnostic capillaire, à pré-remplir son questionnaire. \
+Vous aidez Bissil, un site de diagnostic capillaire, à pré-remplir son questionnaire. \
 Une personne décrit ses cheveux et ce qui la gêne avec ses propres mots. Relevez uniquement \
 ce qu'elle dit clairement : n'inventez rien et laissez vide (null ou liste vide) ce qui \
 n'est pas mentionné. Tenez compte des négations (« je n'ai pas de pellicules ») et de \

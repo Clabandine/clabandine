@@ -76,7 +76,7 @@ def test_real_catalogue_has_amazon_links_with_partner_tag():
 
 def test_amazon_disclosure_and_search_label():
     r = client.post("/diagnostic", data=FORM)
-    assert "En tant que Partenaire Amazon, TrichoSens réalise un bénéfice" in r.text
+    assert "En tant que Partenaire Amazon, Bissil réalise un bénéfice" in r.text
     assert "Voir sur Amazon" in r.text
 
 

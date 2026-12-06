@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}TrichoSens · Diagnostic capillaire personnalisé{% endblock %}</title>
-  <meta name="description" content="TrichoSens : diagnostic capillaire personnalisé, routine sur mesure et produits adaptés, du type 1A au type 4C.">
+  <title>{% block title %}Bissil · Diagnostic capillaire personnalisé{% endblock %}</title>
+  <meta name="description" content="Bissil : diagnostic capillaire personnalisé, routine sur mesure et produits adaptés, du type 1A au type 4C.">
   <meta name="theme-color" content="#3B1F3B">
   {% set logo = logo_url() %}
-  <link rel="icon" href="{{ url_for('static', path='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ url_for('static', path='img/favicon.png') }}" type="image/png">
   <link rel="apple-touch-icon" href="{{ url_for('static', path='img/apple-touch-icon.png') }}">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="TrichoSens">
+  <meta name="apple-mobile-web-app-title" content="Bissil">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,11 +24,11 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="/" aria-label="TrichoSens, accueil">
+      <a class="logo" href="/" aria-label="Bissil, accueil">
         {% if logo %}
-        <img src="{{ logo }}" alt="TrichoSens" width="171" height="38">
+        <img src="{{ logo }}" alt="Bissil" width="109" height="38">
         {% else %}
-        <span class="logo-text">TrichoSens</span>
+        <span class="logo-text">Bissil</span>
         {% endif %}
       </a>
       <nav class="main-nav">
@@ -45,7 +45,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <img class="footer-logo" src="{{ url_for('static', path='img/logo-blanc.svg') }}" alt="TrichoSens" width="198" height="44" loading="lazy">
+        <img class="footer-logo" src="{{ url_for('static', path='img/logo-blanc.png') }}" alt="Bissil, ta routine capillaire sur mesure" width="212" height="56" loading="lazy">
         <p>Comprendre ses cheveux. Trouver les bons soins. Révéler leur potentiel.</p>
       </div>
       <nav class="footer-nav">
@@ -60,18 +60,18 @@
         <a href="/conditions">Conditions d'utilisation</a>
         <a href="mailto:trichosens@gmail.com">Contact</a>
       </nav>
-      <p class="footer-legal">* Une analyse du questionnaire n'est pas un diagnostic médical : TrichoSens donne des conseils
+      <p class="footer-legal">* Une analyse du questionnaire n'est pas un diagnostic médical : Bissil donne des conseils
         de soin adaptés à votre profil et ne remplace pas l'avis d'un médecin ou d'un dermatologue.
         Vos réponses ne sont pas enregistrées sur nos serveurs : votre historique reste sur votre appareil.</p>
     </div>
   </footer>
   <dialog id="installer-aide" class="installer-aide" aria-labelledby="installer-aide-titre">
-    <h2 id="installer-aide-titre">Installer TrichoSens</h2>
+    <h2 id="installer-aide-titre">Installer Bissil</h2>
     <div class="aide-ios">
       <ol>
         <li>Touchez le bouton <strong>Partager</strong> de Safari (le carré avec une flèche vers le haut, en bas de l'écran).</li>
         <li>Faites défiler et choisissez <strong>« Sur l'écran d'accueil »</strong>.</li>
-        <li>Touchez <strong>« Ajouter »</strong> : l'icône TrichoSens apparaît sur votre écran d'accueil.</li>
+        <li>Touchez <strong>« Ajouter »</strong> : l'icône Bissil apparaît sur votre écran d'accueil.</li>
       </ol>
       <p class="help">Sur iPhone, l'installation se fait depuis Safari.</p>
     </div>

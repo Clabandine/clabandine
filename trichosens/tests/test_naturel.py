@@ -1,3 +1,5 @@
+import datetime as dt
+
 from fastapi.testclient import TestClient
 
 from app.catalog import load_catalog
@@ -15,11 +17,11 @@ BASE = {
 }
 
 
-def diag(**overrides):
+def diag(today=None, **overrides):
     data = {**BASE, **overrides}
     if "preoccupations" in overrides and "intensites" not in overrides:
         data["intensites"] = {p: "beaucoup" for p in overrides["preoccupations"]}
-    return run_diagnostic(validate(data))
+    return run_diagnostic(validate(data), today=today)
 
 
 def ids(d):
@@ -58,9 +60,10 @@ def test_demangeaisons_soin_aloe_et_pas_de_vinaigre_sur_cuir_irrite():
 
 
 def test_romarin_evite_pendant_la_grossesse():
-    d = diag(preoccupations=["chute"], periodes=["grossesse"])
+    automne = dt.date(2026, 10, 15)  # saison où la lotion au romarin est proposée
+    d = diag(preoccupations=["chute"], periodes=["grossesse"], today=automne)
     assert "lotion_romarin" not in ids(d)
-    assert "lotion_romarin" in ids(diag(preoccupations=["chute"]))
+    assert "lotion_romarin" in ids(diag(preoccupations=["chute"], today=automne))
 
 
 def test_pas_d_eau_de_riz_sur_porosite_faible():

@@ -1,3 +1,5 @@
+import datetime as dt
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -176,8 +178,9 @@ def test_second_type_dans_le_resultat():
 
 
 def test_second_type_plus_serre_augmente_l_hydratation():
-    seul = run_diagnostic(answers(type_cheveux="3A"))
-    mixte = run_diagnostic(answers(type_cheveux="3A", type_secondaire="4C"))
+    printemps = dt.date(2026, 4, 15)  # hors hiver : l'hydratation n'est pas déjà au maximum
+    seul = run_diagnostic(answers(type_cheveux="3A"), today=printemps)
+    mixte = run_diagnostic(answers(type_cheveux="3A", type_secondaire="4C"), today=printemps)
     assert mixte.besoins["hydratation"] > seul.besoins["hydratation"]
 
 

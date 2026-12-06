@@ -1,4 +1,4 @@
-name: Contrôle du catalogue TrichoSens
+name: Contrôle du catalogue Bissil
 
 # Chaque lundi matin, et à la demande (onglet Actions > Run workflow).
 # En cas de lien mort, le contrôle échoue et GitHub vous prévient par e-mail.

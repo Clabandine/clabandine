@@ -29,13 +29,13 @@ def test_service_worker_a_la_racine():
     r = client.get("/sw.js")
     assert r.status_code == 200 and "javascript" in r.headers["content-type"]
     assert r.headers["cache-control"] == "no-cache"
-    assert "__VERSION__" not in r.text and "trichosens-dev" in r.text
+    assert "__VERSION__" not in r.text and "bissil-dev" in r.text
     assert '"/suivi"' in r.text and '"/hors-ligne"' in r.text
 
 
 def test_version_du_cache_suit_la_mise_en_ligne(monkeypatch):
     monkeypatch.setenv("RENDER_GIT_COMMIT", "abc123def4567890")
-    assert "trichosens-abc123def456" in client.get("/sw.js").text
+    assert "bissil-abc123def456" in client.get("/sw.js").text
 
 
 def test_pages_application_et_hors_ligne():
