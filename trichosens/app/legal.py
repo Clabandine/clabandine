@@ -25,7 +25,7 @@ HEBERGEUR = {
     "region": "serveurs situés à Francfort (Allemagne)",
 }
 
-MISE_A_JOUR = "19 novembre 2026"
+MISE_A_JOUR = "12 décembre 2026"
 
 LIBELLES_MANQUANTS = {
     "capital": "capital social",

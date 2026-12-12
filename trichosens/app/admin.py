@@ -17,6 +17,20 @@ def _options(qid: str) -> dict[str, str]:
     return {o.value: o.label for o in QUESTIONS_BY_ID[qid].options}
 
 
+PRIX = {"moins_20": "Moins de 20 €", "20_40": "20 à 40 €", "40_60": "40 à 60 €", "60_100": "60 à 100 €",
+        "plus_100": "Plus de 100 €", "inconnu": "Prix inconnu"}
+INTENSITES_LABEL = {"un_peu": "un peu", "beaucoup": "beaucoup", "enormement": "énormément"}
+
+
+def _croise(rep: list[tuple[str, int]], gauche: dict[str, str], droite: dict[str, str]) -> list[dict]:
+    """Classement d'un croisement « a.b » avec des libellés lisibles (« Bouclés · Sécheresse »)."""
+    noms = {}
+    for v, _ in rep:
+        g, _, d = v.partition(".")
+        noms[v] = f"{gauche.get(g, g)} · {droite.get(d, d)}"
+    return _liste(rep, noms)
+
+
 def libelles() -> dict[str, dict[str, str]]:
     produits = {p.id: p.nom_complet for p in load_catalog()}
     return {
@@ -47,6 +61,8 @@ def libelles() -> dict[str, dict[str, str]]:
         "test_maison": {"epaisseur": "Épaisseur (test du fil)",
                         "densite": "Densité (queue de cheval)",
                         "porosite": "Porosité (verre d'eau)", "elasticite": "Élasticité"},
+        "cout_pour_commencer": PRIX, "cout_routine_complete": PRIX,
+        "produit_conseille": produits,
         "texte_utilise": {"regles": "Analyse par mots-clés", "ia": "Analyse par l'IA"},
         "analyse_texte": {"regles": "Analyse par mots-clés", "ia": "Analyse par l'IA"},
         "aide_type": {"un_type": "Un type trouvé", "deux_types": "Deux types trouvés"},
@@ -107,6 +123,10 @@ def tableau(statistiques: Statistiques, jours: int) -> dict:
     def liste(evt: str) -> list[dict]:
         return _liste(rep.get(evt, []), noms.get(evt, {}))
 
+    def croise(evt: str, gauche: str, droite: str | dict, n: int = 15) -> list[dict]:
+        d = droite if isinstance(droite, dict) else noms.get(droite, {})
+        return _croise(rep.get(evt, []), noms.get(gauche, {}), d)[:n]
+
     return {
         "jours": jours,
         "periodes": PERIODES,
@@ -150,6 +170,13 @@ def tableau(statistiques: Statistiques, jours: int) -> dict:
             ("Aide « Je ne suis pas sûre de mon type »", liste("aide_type")),
             ("Onglets du résultat consultés", liste("onglet_resultat")),
             ("Produits les plus cliqués", liste("clic_produit")[:15]),
+            ("Produits les plus conseillés (indispensables)", liste("produit_conseille")[:15]),
+            ("Gênes par famille de cheveux", croise("gene_par_famille", "famille", "gene")),
+            ("Intensité des gênes", croise("gene_intensite", "gene", INTENSITES_LABEL)),
+            ("Objectifs par famille de cheveux", croise("objectif_par_famille", "famille", "objectif")),
+            ("Budget par famille de cheveux", croise("budget_par_famille", "famille", "budget")),
+            ("Coût pour commencer (indispensables)", liste("cout_pour_commencer")),
+            ("Coût de la routine complète", liste("cout_routine_complete")),
             ("Revendeurs", liste("clic_marchand")),
             ("Âge (adultes)", liste("age")),
             ("Âge (enfants et ados)", liste("age_jeune")),
@@ -170,3 +197,25 @@ def export_csv(statistiques: Statistiques, jours: int) -> str:
     for jour, evt, val, n in sorted(statistiques.lire(jours)):
         w.writerow([jour.isoformat(), evt, val, n])
     return sortie.getvalue()
+
+
+def segments(inscrits: list) -> list[tuple[str, list[dict]]]:
+    """Répartition des profils gardés, pour préparer des e-mails ciblés."""
+    from collections import Counter
+
+    noms = libelles()
+    profils = [i.profil for i in inscrits if i.profil]
+    if not profils:
+        return []
+    familles = Counter(p.get("famille", "") for p in profils)
+    genes = Counter(g for p in profils for g in p.get("genes", []))
+    objectifs = Counter(p.get("objectif", "") for p in profils)
+    budgets = Counter(p.get("budget", "") for p in profils)
+    partenaires = Counter("oui" if i.partenaires else "non" for i in inscrits if i.profil)
+    return [
+        ("Familles de cheveux", _liste(familles.most_common(), noms["famille"])),
+        ("Gênes", _liste(genes.most_common(), noms["gene"])),
+        ("Objectifs", _liste(objectifs.most_common(), noms["objectif"])),
+        ("Budget", _liste(budgets.most_common(), noms["budget"])),
+        ("D'accord pour les offres partenaires", _liste(partenaires.most_common(), {"oui": "Oui", "non": "Non"})),
+    ]

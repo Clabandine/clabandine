@@ -10,11 +10,18 @@
     <input type="checkbox" name="conseils" value="oui">
     <span>Je souhaite recevoir les conseils et rappels de Bissil par e-mail.</span>
   </label>
-  {% if type_cheveux %}
+  {% if profil %}
   <label class="consent">
-    <input type="checkbox" name="type_cheveux" value="{{ type_cheveux }}">
-    <span>Personnaliser ces e-mails selon mon type de cheveux ({{ type_cheveux }}). <small>Facultatif.</small></span>
+    <input type="checkbox" name="garder_profil" value="oui">
+    <span>Garder mon profil cheveux ({{ 'de mon enfant : ' if profil.parcours == 'enfant' }}type {{ profil.type }},
+      gênes, objectif et budget) pour recevoir des conseils et des sélections adaptés. <small>Facultatif. Aucune
+      réponse sur la santé, ni prénom, ni âge.</small></span>
   </label>
+  <input type="hidden" name="profil_type" value="{{ profil.type }}">
+  <input type="hidden" name="profil_genes" value="{{ profil.genes }}">
+  <input type="hidden" name="profil_objectif" value="{{ profil.objectif }}">
+  <input type="hidden" name="profil_budget" value="{{ profil.budget }}">
+  <input type="hidden" name="profil_parcours" value="{{ profil.parcours }}">
   {% endif %}
   <label class="consent">
     <input type="checkbox" name="partenaires" value="oui">
@@ -23,6 +30,7 @@
   <label class="piege" aria-hidden="true">Ne pas remplir <input type="text" name="site" tabindex="-1" autocomplete="off"></label>
   <button type="submit" class="button small">Je m'inscris</button>
   <p class="inscription-statut" role="status" aria-live="polite"></p>
-  <p class="help">Aucune donnée de santé n'est liée à votre adresse. <a href="/confidentialite">Confidentialité</a> ·
+  <p class="help">Aucune donnée de santé n'est liée à votre adresse. Vous pouvez demander à voir, corriger ou
+    effacer votre profil à tout moment. <a href="/confidentialite">Confidentialité</a> ·
     <a href="/desinscription">Se désinscrire</a></p>
 </form>

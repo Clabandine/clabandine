@@ -194,6 +194,15 @@ def synthese(lignes: list[tuple[dt.date, str, str, int]], jours: int) -> dict:
     }
 
 
+TRANCHES_PRIX = ((20, "moins_20"), (40, "20_40"), (60, "40_60"), (100, "60_100"))
+
+
+def tranche_prix(montant: float) -> str:
+    if not montant:
+        return "inconnu"
+    return next((nom for seuil, nom in TRANCHES_PRIX if montant < seuil), "plus_100")
+
+
 def enregistrer_diagnostic(a, d) -> None:
     """Compte un diagnostic terminé et son profil (anonyme, sans données de santé)."""
     c = stats.compter
@@ -205,6 +214,17 @@ def enregistrer_diagnostic(a, d) -> None:
         c("deux_types", "oui")
     for p in a.preoccupations:
         c("gene", p)
+        # Croisements utiles pour l'activité, à un niveau qui ne permet de retrouver personne :
+        # famille de cheveux (et non type exact), intensité de la gêne.
+        c("gene_par_famille", f"{a.famille}.{p}")
+        if a.intensites.get(p):
+            c("gene_intensite", f"{p}.{a.intensites[p]}")
+    c("objectif_par_famille", f"{a.famille}.{a.objectif}")
+    c("budget_par_famille", f"{a.famille}.{a.budget}")
+    c("cout_pour_commencer", tranche_prix(d.cout_essentiel))
+    c("cout_routine_complete", tranche_prix(d.cout_total))
+    for pid in getattr(d, "essentiels", [])[:6]:
+        c("produit_conseille", pid)
     c("objectif", a.objectif)
     c("cuir_chevelu", a.cuir_chevelu)
     c("porosite", a.porosite)

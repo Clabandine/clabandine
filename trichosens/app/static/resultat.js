@@ -157,14 +157,19 @@
       e.preventDefault();
       const statut = f.querySelector(".inscription-statut");
       const champ = (n) => f.querySelector(`[name="${n}"]`);
-      const type = champ("type_cheveux");
+      const profil = champ("garder_profil");
       const donnees = {
         email: champ("email").value,
         conseils: champ("conseils").checked,
         partenaires: champ("partenaires").checked,
-        type_cheveux: type && type.checked ? type.value : "",
+        garder_profil: !!(profil && profil.checked),
         site: champ("site").value,
       };
+      if (donnees.garder_profil) {
+        ["type", "genes", "objectif", "budget", "parcours"].forEach((k) => {
+          donnees[`profil_${k}`] = champ(`profil_${k}`).value;
+        });
+      }
       const bouton = f.querySelector('button[type="submit"]');
       bouton.disabled = true;
       try {

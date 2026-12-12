@@ -14,14 +14,36 @@
   d'accord pour les offres des partenaires.</p>
 <p class="help">Pour envoyer vos e-mails, importez le fichier CSV dans un outil d'envoi (Brevo est gratuit jusqu'à
   300 e-mails par jour) : il gère la désinscription en un clic exigée par la loi. N'envoyez les offres des marques
-  qu'aux personnes qui l'ont accepté (colonne « offres_partenaires »).</p>
+  qu'aux personnes qui l'ont accepté (colonne « offres_partenaires »). Le profil cheveux (colonnes famille, genes,
+  objectif, budget) ne sert qu'à personnaliser ces e-mails : il n'est jamais transmis aux marques.</p>
+<p class="help">Une personne demande à voir ou effacer ses données : retrouvez sa ligne ci-dessous et
+  envoyez-la-lui, ou effacez-la avec la page <a href="/desinscription">Se désinscrire</a> (efface tout). Réponse
+  dans le mois.</p>
+{% if segments %}
+<h2 class="admin-titre">Profils gardés ({{ inscrits | selectattr('profil') | list | length }})</h2>
+<div class="admin-grille">
+  {% for titre, lignes in segments if lignes %}
+  <section class="card">
+    <h3 class="admin-titre">{{ titre }}</h3>
+    <ul class="classement">
+      {% for l in lignes %}
+      <li><span class="cl-label">{{ l.label }}</span><span class="cl-barre"><span style="width: {{ l.largeur }}%"></span></span>
+        <span class="cl-n">{{ l.n }}<small>{{ l.part }} %</small></span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+{% endif %}
 {% if inscrits %}
 <div class="table-wrap">
 <table class="timeline">
-  <thead><tr><th>E-mail</th><th>Type</th><th>Offres partenaires</th><th>Inscrit le</th></tr></thead>
+  <thead><tr><th>E-mail</th><th>Type</th><th>Profil gardé</th><th>Offres partenaires</th><th>Inscrit le</th></tr></thead>
   <tbody>
   {% for i in inscrits %}
-  <tr><th>{{ i.email }}</th><td>{{ i.type_cheveux or '—' }}</td><td>{{ 'oui' if i.partenaires else 'non' }}</td>
+  <tr><th>{{ i.email }}</th><td>{{ i.type_cheveux or '—' }}</td>
+    <td>{% if i.profil %}{% set g = [] %}{% for x in i.profil.genes %}{% set _ = g.append(noms.gene.get(x, x)) %}{% endfor %}{{ g | join(', ') or '—' }}{% if i.profil.budget %} · {{ noms.budget.get(i.profil.budget, i.profil.budget) }}{% endif %}{% if i.profil.parcours == 'enfant' %} · enfant{% endif %}{% else %}non{% endif %}</td>
+    <td>{{ 'oui' if i.partenaires else 'non' }}</td>
     <td>{{ i.cree_le.strftime('%d/%m/%Y') }}</td></tr>
   {% endfor %}
   </tbody>

@@ -435,8 +435,10 @@ async def desinscription_envoi(request: Request):
 @app.get("/admin/inscriptions", response_class=HTMLResponse, include_in_schema=False)
 def admin_inscriptions(request: Request, cle: str = ""):
     _verifier_cle(cle)
+    inscrits = inscriptions.stockage.lister()
     return templates.TemplateResponse(request, "admin_inscriptions.html", {
-        "inscrits": inscriptions.stockage.lister(), "cle": cle,
+        "inscrits": inscrits, "cle": cle, "noms": admin.libelles(),
+        "segments": admin.segments(inscrits),
         "persistant": inscriptions.stockage.persistant})
 
 
@@ -536,7 +538,11 @@ async def diagnostic_submit(request: Request):
                                 precedent=_parse_precedent(precedent_json))
     if not ROBOTS.search(request.headers.get("user-agent", "")):
         statistiques.enregistrer_diagnostic(answers, diagnostic)
-    return templates.TemplateResponse(request, "resultat.html", {"d": diagnostic})
+    profil = None
+    if answers.pour in inscriptions.PARCOURS_PROFIL:  # proposé à l'inscription, jamais de santé
+        profil = {"type": answers.type_cheveux, "genes": ",".join(answers.preoccupations),
+                  "objectif": answers.objectif, "budget": answers.budget, "parcours": answers.pour}
+    return templates.TemplateResponse(request, "resultat.html", {"d": diagnostic, "profil": profil})
 
 
 # --- API JSON (pour le formulaire, une future application mobile ou des partenaires) ---

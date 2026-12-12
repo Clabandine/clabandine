@@ -228,6 +228,19 @@ personne (aucune donnée personnelle : ni âge, ni période de vie, ni photo).
   s'affichent sous la spécialité. En attendant, lien vers l'annuaire santé de l'Assurance maladie.
 - Compléments alimentaires : marqués « Facultatif », hors budget de la routine, signalés dans la Synthèse.
 
+## Données : ce qui est gardé et à quoi cela sert
+
+- **Statistiques anonymes** (tableau de bord admin) : en plus des totaux, des croisements qui ne permettent de
+  retrouver personne : gênes par famille de cheveux, intensité des gênes, objectifs et budget par famille, coût
+  pour commencer et coût de la routine complète (par tranches), produits indispensables les plus conseillés.
+  Jamais de santé, de période de vie, de prénom ni d'âge exact.
+- **Profil cheveux gardé** à l'inscription aux e-mails, seulement si la case « Garder mon profil cheveux » est
+  cochée : type, famille, gênes, objectif, budget, parcours (adulte ou enfant ; pas proposé aux ados). Visible
+  dans `/admin/inscriptions` (répartition des profils) et dans l'export CSV, pour des e-mails ciblés dans Brevo.
+  Ce profil ne sert qu'à personnaliser les e-mails de Bissil : ne jamais le vendre ni le transmettre aux marques.
+- **Nouvel usage des données** : il faut d'abord l'annoncer dans la politique de confidentialité et, s'il n'est
+  pas couvert par les accords déjà donnés, demander un nouvel accord.
+
 ## Lancer le projet
 
 Il faut Python 3.10 ou plus récent.
